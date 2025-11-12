@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Estoque</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Sistema de Controle de Estoque</h1>
+            <div class="user-info">
+                <span id="userName">Usuário</span>
+                <span id="userAccess" class="access-level"></span>
+                <button id="logoutBtn">Sair</button>
+            </div>
+        </div>
+    </header>
+    
+    <main>
+        <div class="menu-container">
+            <div class="menu-card" onclick="location.href='produtos.html'">
+                <h3>📦 Cadastro de Produtos</h3>
+                <p>Gerenciar produtos do estoque</p>
+            </div>
+            <div class="menu-card" onclick="location.href='estoque.html'">
+                <h3>📊 Gestão de Estoque</h3>
+                <p>Controle de entradas e saídas</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Exibir informações do usuário logado
+        document.getElementById('userName').textContent = localStorage.getItem('userName') || 'Usuário';
+        
+        const nivelAcesso = localStorage.getItem('userAccess');
+        const accessSpan = document.getElementById('userAccess');
+        if (nivelAcesso === 'admin') {
+            accessSpan.textContent = '(Administrador)';
+            accessSpan.style.color = '#e74c3c';
+        } else {
+            accessSpan.textContent = '(Operador)';
+            accessSpan.style.color = '#3498db';
+        }
+        
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            localStorage.removeItem('userName');
+            localStorage.removeItem('userId');
+            localStorage.removeItem('userAccess');
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Produtos</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Cadastro de Produtos</h1>
+            <div class="user-info">
+                <span id="userName">Usuário</span>
+                <button id="logoutBtn">Sair</button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="breadcrumb">
+        <a href="home.html">Home</a> > Cadastro de Produtos
+    </nav>
+
+    <main>
+        <div class="container">
+            <!-- Formulário de Cadastro -->
+            <div class="form-section">
+                <h3 id="formTitle">Cadastrar Novo Produto</h3>
+                <form id="produtoForm">
+                    <input type="hidden" id="produtoId">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nome">Nome do Produto *</label>
+                            <input type="text" id="nome" name="nome" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fragrancia">Fragrância</label>
+                            <input type="text" id="fragrancia" name="fragrancia">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="volume">Volume (ml)</label>
+                            <input type="number" id="volume" name="volume" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="tipo_embalagem">Tipo de Embalagem</label>
+                            <select id="tipo_embalagem" name="tipo_embalagem">
+                                <option value="">Selecione</option>
+                                <option value="Plástico">Plástico</option>
+                                <option value="Spray">Spray</option>
+                                <option value="Papel">Papel</option>
+                                <option value="Unitário">Unitário</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="aplicacao">Aplicação</label>
+                            <select id="aplicacao" name="aplicacao">
+                                <option value="domestica">Doméstica</option>
+                                <option value="industrial">Industrial</option>
+                                <option value="hospitalar">Hospitalar</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="estoque_minimo">Estoque Mínimo *</label>
+                            <input type="number" id="estoque_minimo" name="estoque_minimo" required min="0">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="lote_fabricacao">Lote de Fabricação</label>
+                            <input type="text" id="lote_fabricacao" name="lote_fabricacao">
+                        </div>
+                        <div class="form-group">
+                            <label for="data_validade">Data de Validade</label>
+                            <input type="date" id="data_validade" name="data_validade">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="composicao_quimica">Composição Química</label>
+                        <textarea id="composicao_quimica" name="composicao_quimica" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" id="btnSalvar">Cadastrar Produto</button>
+                        <button type="button" id="btnCancelar" style="display: none;">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Busca e Listagem -->
+            <div class="list-section">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Buscar produtos por nome, fragrância ou embalagem...">
+                    <button id="searchBtn">Buscar</button>
+                    <button id="btnLimparBusca">Limpar</button>
+                </div>
+
+                <div class="table-container">
+                    <table id="produtosTable">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Fragrância</th>
+                                <th>Embalagem</th>
+                                <th>Estoque</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="produtosBody">
+                            <!-- Produtos serão carregados aqui -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/database.js"></script>
+    <script src="js/produtos.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.getElementById('userName').textContent = localStorage.getItem('userName') || 'Usuário';
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            localStorage.removeItem('userName');
+            localStorage.removeItem('userId');
+            localStorage.removeItem('userAccess');
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

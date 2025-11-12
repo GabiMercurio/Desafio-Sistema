@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Estoque</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Gestão de Estoque</h1>
+            <div class="user-info">
+                <span id="userName">Usuário</span>
+                <button id="logoutBtn">Sair</button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="breadcrumb">
+        <a href="home.html">Home</a> > Gestão de Estoque
+    </nav>
+
+    <main>
+        <div class="container">
+            <!-- Movimentação de Estoque -->
+            <div class="form-section">
+                <h3>Movimentação de Estoque</h3>
+                <form id="movimentacaoForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="produtoSelect">Produto *</label>
+                            <select id="produtoSelect" name="id_produto" required>
+                                <option value="">Selecione um produto</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tipoMovimentacao">Tipo *</label>
+                            <select id="tipoMovimentacao" name="tipo" required>
+                                <option value="entrada">Entrada</option>
+                                <option value="saida">Saída</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="quantidade">Quantidade *</label>
+                            <input type="number" id="quantidade" name="quantidade" required min="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="data_movimentacao">Data da Movimentação *</label>
+                            <input type="date" id="data_movimentacao" name="data_movimentacao" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="observacao">Observação</label>
+                        <textarea id="observacao" name="observacao" rows="2" placeholder="Motivo da movimentação..."></textarea>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit">Registrar Movimentação</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Lista de Produtos Ordenada -->
+            <div class="list-section">
+                <h3>Produtos em Estoque (Ordenados Alfabeticamente)</h3>
+                <div class="table-container">
+                    <table id="estoqueTable">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Estoque Atual</th>
+                                <th>Estoque Mínimo</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="estoqueBody">
+                            <!-- Produtos serão carregados aqui -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/database.js"></script>
+    <script src="js/estoque.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.getElementById('userName').textContent = localStorage.getItem('userName') || 'Usuário';
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            localStorage.removeItem('userName');
+            localStorage.removeItem('userId');
+            localStorage.removeItem('userAccess');
+            window.location.href = 'index.html';
+        });
+        
+        // Definir data atual como padrão
+        document.getElementById('data_movimentacao').valueAsDate = new Date();
+    </script>
+</body>
+</html>
